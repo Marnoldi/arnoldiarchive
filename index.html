@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>M.ARNOLDI ARCHIVE</title>
+  <title>m.arnoldi archive</title>
   <style>
     body {
       background-color: #222272;
@@ -15,38 +15,44 @@
       box-sizing: border-box;
       overflow-x: hidden;
     }
+
     ul {
       list-style-type: none;
       padding: 0;
       margin: 0;
-      display: inline-block; 
+      display: inline-block; /* 링크 텍스트 실제 너비만큼만 영역을 차지하도록 설정 */
       position: relative;
-      z-index: 10; 
+      z-index: 10; /* 이미지가 혹시라도 겹치지 않게 위쪽 레이어 유지 */
     }
+
     li {
       margin-bottom: 15px;
     }
+
     a {
       color: #ffffff;
       text-decoration: none;
       font-size: 18px;
     }
+
     a:hover {
       text-decoration: underline;
     }
+
     #santa-fly {
       position: absolute;
-      max-width: 150px; 
+      max-width: 150px; /* 이미지 기본 크기 조절 (필요시 수정) */
       height: auto;
-      pointer-events: none; 
-      visibility: hidden; 
+      pointer-events: none; /* 이미지가 마우스 클릭을 방해하지 않도록 설정 */
+      visibility: hidden; /* 위치 계산 전 깜빡임 방지 */
       z-index: 1;
     }
   </style>
 </head>
 <body>
+
   <ul id="link-list">
-    <li><a href="https://github.com/Marnoldi" target="_blank">MarnoldiGithub</a></li>
+    <li><a href="https://github.com/marnoldi" target="_blank">marnoldigithub</a></li>
     <li><a href="https://marnoldi.github.io/arnoldi_ver1/" target="_blank">arnoldi_ver1</a></li>
     <li><a href="https://marnoldi.github.io/arnoldi_ver2/" target="_blank">arnoldi_ver2</a></li>
     <li><a href="https://marnoldi.github.io/arnoldimicrogame/" target="_blank">arnoldimicrogame</a></li>
@@ -54,18 +60,18 @@
     <li><a href="https://marnoldi.github.io/dayarchivemachine/" target="_blank">dayarchivemachine</a></li>
     <li><a href="https://marnoldi.github.io/pageshelper/" target="_blank">pageshelper</a></li>
     <li><a href="https://marnoldi.github.io/arnoldisim/" target="_blank">arnoldisim</a></li>
-    <li><a href="https://marnoldi.github.io/Phoridae/" target="_blank">Phoridae</a></li>
-    <li><a href="https://marnoldi.github.io/Kfly/" target="_blank">Kfly</a></li>
-    <li><a href="https://marnoldi.github.io/Kfly/Lumafly/" target="_blank">KflyLumafly</a></li>
-    <li><a href="https://marnoldi.github.io/Kfly/Macorp/" target="_blank">KflyMacorp</a></li>
-    <li><a href="https://marnoldi.github.io/Kfly/TEAR/" target="_blank">KflyTEAR</a></li>
+    <li><a href="https://marnoldi.github.io/phoridae/" target="_blank">phoridae</a></li>
+    <li><a href="https://marnoldi.github.io/kfly/" target="_blank">kfly</a></li>
+    <li><a href="https://marnoldi.github.io/kfly/lumafly/" target="_blank">kflylumafly</a></li>
+    <li><a href="https://marnoldi.github.io/kfly/macorp/" target="_blank">kflymacorp</a></li>
+    <li><a href="https://marnoldi.github.io/kfly/tear/" target="_blank">kflytear</a></li>
     <li><a href="https://marnoldi.github.io/arnoldismallerneutrino/" target="_blank">arnoldismallerneutrino</a></li>
     <li><a href="https://marnoldi.github.io/arnoldiparticle22/" target="_blank">arnoldiparticle22</a></li>
-    <li><a href="https://marnoldi.github.io/AIcode02/" target="_blank">AIcode02</a></li>
-    <li><a href="https://marnoldi.github.io/AIcode02/subsite/" target="_blank">AIcode02subsite</a></li>
-    <li><a href="https://marnoldi.github.io/AIcode02/subsite2/" target="_blank">AIcode02subsite2</a></li>
-    <li><a href="https://marnoldi.github.io/AIcode02/subsite3/" target="_blank">AIcode02subsite3</a></li>
-    <li><a href="https://marnoldi.github.io/AIcode02/subsite5/" target="_blank">AIcode02subsite5</a></li>
+    <li><a href="https://marnoldi.github.io/aicode02/" target="_blank">aicode02</a></li>
+    <li><a href="https://marnoldi.github.io/aicode02/subsite/" target="_blank">aicode02subsite</a></li>
+    <li><a href="https://marnoldi.github.io/aicode02/subsite2/" target="_blank">aicode02subsite2</a></li>
+    <li><a href="https://marnoldi.github.io/aicode02/subsite3/" target="_blank">aicode02subsite3</a></li>
+    <li><a href="https://marnoldi.github.io/aicode02/subsite5/" target="_blank">aicode02subsite5</a></li>
   </ul>
 
   <img id="santa-fly" src="맹그로브 물가의 산타 파리.png" alt="맹그로브 물가의 산타 파리">
@@ -78,8 +84,9 @@
 
       const imgWidth = img.offsetWidth || 150;
       const imgHeight = img.offsetHeight || 150;
-      const padding = 20; 
+      const padding = 20; // 링크 영역과의 최소 안전 여백
 
+      // 화면 전체 크기 (스크롤 영역 포함)
       const maxWidth = Math.max(document.documentElement.clientWidth, window.innerWidth || 0) - imgWidth - padding;
       const maxHeight = Math.max(document.documentElement.scrollHeight, document.documentElement.clientHeight) - imgHeight - padding;
 
@@ -87,6 +94,7 @@
       let isOverlapping = true;
       let attempts = 0;
 
+      // 링크 영역(linkRect)과 겹치지 않는 좌표를 최대 100번까지 무작위 탐색
       while (isOverlapping && attempts < 100) {
         randomX = Math.max(padding, Math.floor(Math.random() * maxWidth));
         randomY = Math.max(padding, Math.floor(Math.random() * maxHeight));
@@ -99,6 +107,7 @@
         const listTop = linkRect.top + window.scrollY - padding;
         const listBottom = linkRect.bottom + window.scrollY + padding;
 
+        // 사각형 충돌 감지 (겹치지 않으면 통과)
         if (
           imgRight < listLeft ||
           randomX > listRight ||
@@ -110,6 +119,7 @@
         attempts++;
       }
 
+      // 0도 ~ 360도 사이의 무작위 각도 생성
       const randomAngle = Math.floor(Math.random() * 360);
 
       img.style.left = randomX + 'px';
@@ -118,6 +128,7 @@
       img.style.visibility = 'visible';
     }
 
+    // 이미지 로딩 완료 후 정확한 크기를 기준으로 배치 실행
     const santaImg = document.getElementById('santa-fly');
     if (santaImg.complete) {
       placeRandomImage();
@@ -125,8 +136,10 @@
       santaImg.addEventListener('load', placeRandomImage);
     }
   </script>
+
 </body>
 </html>
+
 
 <!-- 크리스마스 전 원본,크리스마스 이벤트는 매년 11월 1일~12월 31일
 <!DOCTYPE html>
