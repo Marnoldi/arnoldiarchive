@@ -1,6 +1,137 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M.ARNOLDI ARCHIVE</title>
+  <style>
+    body {
+      background-color: #222272;
+      margin: 0;
+      padding: 40px;
+      font-family: sans-serif;
+      position: relative;
+      min-height: 100vh;
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      display: inline-block; 
+      position: relative;
+      z-index: 10; 
+    }
+    li {
+      margin-bottom: 15px;
+    }
+    a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 18px;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    #santa-fly {
+      position: absolute;
+      max-width: 150px; 
+      height: auto;
+      pointer-events: none; 
+      visibility: hidden; 
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <ul id="link-list">
+    <li><a href="https://github.com/Marnoldi" target="_blank">MarnoldiGithub</a></li>
+    <li><a href="https://marnoldi.github.io/arnoldi_ver1/" target="_blank">arnoldi_ver1</a></li>
+    <li><a href="https://marnoldi.github.io/arnoldi_ver2/" target="_blank">arnoldi_ver2</a></li>
+    <li><a href="https://marnoldi.github.io/arnoldimicrogame/" target="_blank">arnoldimicrogame</a></li>
+    <li><a href="https://marnoldi.github.io/trackingpixel.arnoldi/" target="_blank">trackingpixel.arnoldi</a></li>
+    <li><a href="https://marnoldi.github.io/dayarchivemachine/" target="_blank">dayarchivemachine</a></li>
+    <li><a href="https://marnoldi.github.io/pageshelper/" target="_blank">pageshelper</a></li>
+    <li><a href="https://marnoldi.github.io/arnoldisim/" target="_blank">arnoldisim</a></li>
+    <li><a href="https://marnoldi.github.io/Phoridae/" target="_blank">Phoridae</a></li>
+    <li><a href="https://marnoldi.github.io/Kfly/" target="_blank">Kfly</a></li>
+    <li><a href="https://marnoldi.github.io/Kfly/Lumafly/" target="_blank">KflyLumafly</a></li>
+    <li><a href="https://marnoldi.github.io/Kfly/Macorp/" target="_blank">KflyMacorp</a></li>
+    <li><a href="https://marnoldi.github.io/Kfly/TEAR/" target="_blank">KflyTEAR</a></li>
+    <li><a href="https://marnoldi.github.io/arnoldismallerneutrino/" target="_blank">arnoldismallerneutrino</a></li>
+    <li><a href="https://marnoldi.github.io/arnoldiparticle22/" target="_blank">arnoldiparticle22</a></li>
+    <li><a href="https://marnoldi.github.io/AIcode02/" target="_blank">AIcode02</a></li>
+    <li><a href="https://marnoldi.github.io/AIcode02/subsite/" target="_blank">AIcode02subsite</a></li>
+    <li><a href="https://marnoldi.github.io/AIcode02/subsite2/" target="_blank">AIcode02subsite2</a></li>
+    <li><a href="https://marnoldi.github.io/AIcode02/subsite3/" target="_blank">AIcode02subsite3</a></li>
+    <li><a href="https://marnoldi.github.io/AIcode02/subsite5/" target="_blank">AIcode02subsite5</a></li>
+  </ul>
+
+  <img id="santa-fly" src="맹그로브 물가의 산타 파리.png" alt="맹그로브 물가의 산타 파리">
+
+  <script>
+    function placeRandomImage() {
+      const img = document.getElementById('santa-fly');
+      const linkList = document.getElementById('link-list');
+      const linkRect = linkList.getBoundingClientRect();
+
+      const imgWidth = img.offsetWidth || 150;
+      const imgHeight = img.offsetHeight || 150;
+      const padding = 20; 
+
+      const maxWidth = Math.max(document.documentElement.clientWidth, window.innerWidth || 0) - imgWidth - padding;
+      const maxHeight = Math.max(document.documentElement.scrollHeight, document.documentElement.clientHeight) - imgHeight - padding;
+
+      let randomX, randomY;
+      let isOverlapping = true;
+      let attempts = 0;
+
+      while (isOverlapping && attempts < 100) {
+        randomX = Math.max(padding, Math.floor(Math.random() * maxWidth));
+        randomY = Math.max(padding, Math.floor(Math.random() * maxHeight));
+
+        const imgRight = randomX + imgWidth;
+        const imgBottom = randomY + imgHeight;
+
+        const listLeft = linkRect.left + window.scrollX - padding;
+        const listRight = linkRect.right + window.scrollX + padding;
+        const listTop = linkRect.top + window.scrollY - padding;
+        const listBottom = linkRect.bottom + window.scrollY + padding;
+
+        if (
+          imgRight < listLeft ||
+          randomX > listRight ||
+          imgBottom < listTop ||
+          randomY > listBottom
+        ) {
+          isOverlapping = false;
+        }
+        attempts++;
+      }
+
+      const randomAngle = Math.floor(Math.random() * 360);
+
+      img.style.left = randomX + 'px';
+      img.style.top = randomY + 'px';
+      img.style.transform = `rotate(${randomAngle}deg)`;
+      img.style.visibility = 'visible';
+    }
+
+    const santaImg = document.getElementById('santa-fly');
+    if (santaImg.complete) {
+      placeRandomImage();
+    } else {
+      santaImg.addEventListener('load', placeRandomImage);
+    }
+  </script>
+</body>
+</html>
+
+<!-- 크리스마스 전 원본,크리스마스 이벤트는 매년 11월 1일~12월 31일
+<!DOCTYPE html>
+<html lang="ko">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>M.ARNOLDI ARCHIVE</title>
@@ -56,3 +187,4 @@
 
 </body>
 </html>
+-->
