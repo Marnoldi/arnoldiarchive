@@ -8,7 +8,7 @@
     body {
       background-color: #222272;
       margin: 0;
-      padding: 40px;
+      padding: 40px 40px 180px 40px;
       font-family: sans-serif;
       position: relative;
       min-height: 100vh;
@@ -20,9 +20,9 @@
       list-style-type: none;
       padding: 0;
       margin: 0;
-      display: inline-block; /* 링크 텍스트 실제 너비만큼만 영역을 차지하도록 설정 */
+      display: inline-block;
       position: relative;
-      z-index: 10; /* 이미지가 혹시라도 겹치지 않게 위쪽 레이어 유지 */
+      z-index: 10;
     }
 
     li {
@@ -33,6 +33,7 @@
       color: #ffffff;
       text-decoration: none;
       font-size: 18px;
+      word-break: break-all;
     }
 
     a:hover {
@@ -41,11 +42,34 @@
 
     #santa-fly {
       position: absolute;
-      max-width: 150px; /* 이미지 기본 크기 조절 (필요시 수정) */
+      max-width: 150px;
       height: auto;
-      pointer-events: none; /* 이미지가 마우스 클릭을 방해하지 않도록 설정 */
-      visibility: hidden; /* 위치 계산 전 깜빡임 방지 */
-      z-index: 1;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      visibility: hidden;
+      z-index: 5;
+      transition: top 0.45s cubic-bezier(0.22, 1.2, 0.36, 1),
+                  left 0.45s cubic-bezier(0.22, 1.2, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+
+    #santa-fly:active {
+      filter: brightness(1.15);
+    }
+
+    /* 모바일 환경 대응 (화면 너비 600px 이하) */
+    @media (max-width: 600px) {
+      body {
+        padding: 24px 24px 150px 24px;
+      }
+      a {
+        font-size: 16px;
+      }
+      #santa-fly {
+        max-width: 100px;
+      }
     }
   </style>
 </head>
@@ -77,64 +101,119 @@
   <img id="santa-fly" src="맹그로브 물가의 산타 파리.png" alt="맹그로브 물가의 산타 파리">
 
   <script>
-    function placeRandomImage() {
+    let currentAngle = 0;
+
+    function placeRandomImage(isBounce = false) {
       const img = document.getElementById('santa-fly');
       const linkList = document.getElementById('link-list');
       const linkRect = linkList.getBoundingClientRect();
 
-      const imgWidth = img.offsetWidth || 150;
-      const imgHeight = img.offsetHeight || 150;
-      const padding = 20; // 링크 영역과의 최소 안전 여백
+      const isMobile = window.innerWidth <= 600;
+      const defaultSize = isMobile ? 100 : 150;
+      const imgWidth = img.offsetWidth || defaultSize;
+      const imgHeight = img.offsetHeight || defaultSize;
 
-      // 화면 전체 크기 (스크롤 영역 포함)
-      const maxWidth = Math.max(document.documentElement.clientWidth, window.innerWidth || 0) - imgWidth - padding;
-      const maxHeight = Math.max(document.documentElement.scrollHeight, document.documentElement.clientHeight) - imgHeight - padding;
+      const diagonalBuffer = Math.ceil(Math.max(imgWidth, imgHeight) * 0.25);
+      const padding = 16 + diagonalBuffer;
 
-      let randomX, randomY;
-      let isOverlapping = true;
-      let attempts = 0;
+      const docWidth = document.documentElement.clientWidth;
+      const docHeight = Math.max(
+        document.documentElement.scrollHeight,
+        document.documentElement.clientHeight
+      );
 
-      // 링크 영역(linkRect)과 겹치지 않는 좌표를 최대 100번까지 무작위 탐색
-      while (isOverlapping && attempts < 100) {
-        randomX = Math.max(padding, Math.floor(Math.random() * maxWidth));
-        randomY = Math.max(padding, Math.floor(Math.random() * maxHeight));
+      const listRight = linkRect.right + window.scrollX;
+      const listBottom = linkRect.bottom + window.scrollY;
 
-        const imgRight = randomX + imgWidth;
-        const imgBottom = randomY + imgHeight;
+      const zones = [];
 
-        const listLeft = linkRect.left + window.scrollX - padding;
-        const listRight = linkRect.right + window.scrollX + padding;
-        const listTop = linkRect.top + window.scrollY - padding;
-        const listBottom = linkRect.bottom + window.scrollY + padding;
+      // 1. 링크 목록 오른쪽 안전 구역
+      const rightZoneMinX = listRight + padding;
+      const rightZoneMaxX = docWidth - imgWidth - padding;
+      const rightZoneMinY = padding;
+      const rightZoneMaxY = docHeight - imgHeight - padding;
 
-        // 사각형 충돌 감지 (겹치지 않으면 통과)
-        if (
-          imgRight < listLeft ||
-          randomX > listRight ||
-          imgBottom < listTop ||
-          randomY > listBottom
-        ) {
-          isOverlapping = false;
-        }
-        attempts++;
+      if (rightZoneMaxX >= rightZoneMinX && rightZoneMaxY >= rightZoneMinY) {
+        zones.push({
+          minX: rightZoneMinX,
+          maxX: rightZoneMaxX,
+          minY: rightZoneMinY,
+          maxY: rightZoneMaxY
+        });
       }
 
-      // 0도 ~ 360도 사이의 무작위 각도 생성
-      const randomAngle = Math.floor(Math.random() * 360);
+      // 2. 링크 목록 아래쪽 안전 구역
+      const bottomZoneMinX = padding;
+      const bottomZoneMaxX = docWidth - imgWidth - padding;
+      const bottomZoneMinY = listBottom + padding;
+      const bottomZoneMaxY = docHeight - imgHeight - padding;
+
+      if (bottomZoneMaxX >= bottomZoneMinX && bottomZoneMaxY >= bottomZoneMinY) {
+        zones.push({
+          minX: bottomZoneMinX,
+          maxX: bottomZoneMaxX,
+          minY: bottomZoneMinY,
+          maxY: bottomZoneMaxY
+        });
+      }
+
+      let randomX, randomY;
+      const currentX = parseFloat(img.style.left) || 0;
+      const currentY = parseFloat(img.style.top) || 0;
+
+      if (zones.length > 0) {
+        for (let i = 0; i < 15; i++) {
+          const selectedZone = zones[Math.floor(Math.random() * zones.length)];
+          randomX = Math.floor(Math.random() * (selectedZone.maxX - selectedZone.minX + 1)) + selectedZone.minX;
+          randomY = Math.floor(Math.random() * (selectedZone.maxY - selectedZone.minY + 1)) + selectedZone.minY;
+
+          if (!isBounce || Math.hypot(randomX - currentX, randomY - currentY) > 120) {
+            break;
+          }
+        }
+      } else {
+        randomX = Math.max(10, docWidth - imgWidth - 20);
+        randomY = Math.max(10, docHeight - imgHeight - 20);
+      }
+
+      if (isBounce) {
+        const direction = Math.random() < 0.5 ? 1 : -1;
+        const spin = (Math.floor(Math.random() * 360) + 360) * direction;
+        currentAngle += spin;
+      } else {
+        img.style.transition = 'none';
+        currentAngle = Math.floor(Math.random() * 360);
+      }
 
       img.style.left = randomX + 'px';
       img.style.top = randomY + 'px';
-      img.style.transform = `rotate(${randomAngle}deg)`;
+      img.style.transform = `rotate(${currentAngle}deg)`;
       img.style.visibility = 'visible';
+
+      if (!isBounce) {
+        requestAnimationFrame(() => {
+          img.style.transition = '';
+        });
+      }
     }
 
-    // 이미지 로딩 완료 후 정확한 크기를 기준으로 배치 실행
     const santaImg = document.getElementById('santa-fly');
+
+    santaImg.addEventListener('click', () => {
+      placeRandomImage(true);
+    });
+
     if (santaImg.complete) {
-      placeRandomImage();
+      placeRandomImage(false);
     } else {
-      santaImg.addEventListener('load', placeRandomImage);
+      santaImg.addEventListener('load', () => placeRandomImage(false));
     }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => placeRandomImage(false), 150);
+    });
   </script>
 
 </body>
