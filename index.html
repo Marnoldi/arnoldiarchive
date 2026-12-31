@@ -1,37 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>M.ARNOLDI ARCHIVE</title>
-    <style>
-        body {
-            background-color: #222272;
-            margin: 0;
-            padding: 40px;
-            font-family: sans-serif;
-        }
-        ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-        }
-        li {
-            margin-bottom: 15px;
-        }
-        a {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 18px;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2️⃣🪰7️⃣M.ARNOLDI ARCHIVE2️⃣🪰7️⃣</title>
+  <style>
+    body {
+      background-color: #222272;
+      margin: 0;
+      padding: 40px 40px 180px 40px;
+      font-family: sans-serif;
+      position: relative;
+      min-height: 100vh;
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      display: inline-block;
+      position: relative;
+      z-index: 10;
+    }
+
+    li {
+      margin-bottom: 15px;
+    }
+
+    a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 18px;
+      word-break: break-all;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    #27-fly {
+      position: absolute;
+      max-width: 150px;
+      height: auto;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      visibility: hidden;
+      z-index: 5;
+      transition: top 0.45s cubic-bezier(0.22, 1.2, 0.36, 1),
+                  left 0.45s cubic-bezier(0.22, 1.2, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+
+    #27-fly:active {
+      filter: brightness(1.15);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 24px 24px 150px 24px;
+      }
+      a {
+        font-size: 16px;
+      }
+      #27-fly {
+        max-width: 100px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <ul>
+  <ul id="link-list">
         <li><a href="https://github.com/Marnoldi" target="_blank">MarnoldiGithub</a></li>
         <li><a href="https://marnoldi.github.io/arnoldi_ver1/" target="_blank">arnoldi_ver1</a></li>
         <li><a href="https://marnoldi.github.io/arnoldi_ver2/" target="_blank">arnoldi_ver2</a></li>
@@ -52,7 +95,123 @@
         <li><a href="https://marnoldi.github.io/AIcode02/subsite2/"target="_blank">AIcode02subsite2</a></li>
         <li><a href="https://marnoldi.github.io/AIcode02/subsite3/"target="_blank">AIcode02subsite3</a></li>
         <li><a href="https://marnoldi.github.io/AIcode02/subsite5/"target="_blank">AIcode02subsite5</a></li>
-    </ul>
+  </ul>
+
+<img id="27-fly" src="27fly.png" alt="맹그로브 잎 위의 새해 파리">
+
+  <script>
+    let currentAngle = 0;
+
+    function placeRandomImage(isBounce = false) {
+      const img = document.getElementById('santa-fly');
+      const linkList = document.getElementById('link-list');
+      const linkRect = linkList.getBoundingClientRect();
+
+      const isMobile = window.innerWidth <= 600;
+      const defaultSize = isMobile ? 100 : 150;
+      const imgWidth = img.offsetWidth || defaultSize;
+      const imgHeight = img.offsetHeight || defaultSize;
+
+      const diagonalBuffer = Math.ceil(Math.max(imgWidth, imgHeight) * 0.25);
+      const padding = 16 + diagonalBuffer;
+
+      const docWidth = document.documentElement.clientWidth;
+      const docHeight = Math.max(
+        document.documentElement.scrollHeight,
+        document.documentElement.clientHeight
+      );
+
+      const listRight = linkRect.right + window.scrollX;
+      const listBottom = linkRect.bottom + window.scrollY;
+
+      const zones = [];
+
+      const rightZoneMinX = listRight + padding;
+      const rightZoneMaxX = docWidth - imgWidth - padding;
+      const rightZoneMinY = padding;
+      const rightZoneMaxY = docHeight - imgHeight - padding;
+
+      if (rightZoneMaxX >= rightZoneMinX && rightZoneMaxY >= rightZoneMinY) {
+        zones.push({
+          minX: rightZoneMinX,
+          maxX: rightZoneMaxX,
+          minY: rightZoneMinY,
+          maxY: rightZoneMaxY
+        });
+      }
+
+      const bottomZoneMinX = padding;
+      const bottomZoneMaxX = docWidth - imgWidth - padding;
+      const bottomZoneMinY = listBottom + padding;
+      const bottomZoneMaxY = docHeight - imgHeight - padding;
+
+      if (bottomZoneMaxX >= bottomZoneMinX && bottomZoneMaxY >= bottomZoneMinY) {
+        zones.push({
+          minX: bottomZoneMinX,
+          maxX: bottomZoneMaxX,
+          minY: bottomZoneMinY,
+          maxY: bottomZoneMaxY
+        });
+      }
+
+      let randomX, randomY;
+      const currentX = parseFloat(img.style.left) || 0;
+      const currentY = parseFloat(img.style.top) || 0;
+
+      if (zones.length > 0) {
+        for (let i = 0; i < 15; i++) {
+          const selectedZone = zones[Math.floor(Math.random() * zones.length)];
+          randomX = Math.floor(Math.random() * (selectedZone.maxX - selectedZone.minX + 1)) + selectedZone.minX;
+          randomY = Math.floor(Math.random() * (selectedZone.maxY - selectedZone.minY + 1)) + selectedZone.minY;
+
+          if (!isBounce || Math.hypot(randomX - currentX, randomY - currentY) > 120) {
+            break;
+          }
+        }
+      } else {
+        randomX = Math.max(10, docWidth - imgWidth - 20);
+        randomY = Math.max(10, docHeight - imgHeight - 20);
+      }
+
+      if (isBounce) {
+        const direction = Math.random() < 0.5 ? 1 : -1;
+        const spin = (Math.floor(Math.random() * 360) + 360) * direction;
+        currentAngle += spin;
+      } else {
+        img.style.transition = 'none';
+        currentAngle = Math.floor(Math.random() * 360);
+      }
+
+      img.style.left = randomX + 'px';
+      img.style.top = randomY + 'px';
+      img.style.transform = `rotate(${currentAngle}deg)`;
+      img.style.visibility = 'visible';
+
+      if (!isBounce) {
+        requestAnimationFrame(() => {
+          img.style.transition = '';
+        });
+      }
+    }
+
+    const santaImg = document.getElementById('santa-fly');
+
+    santaImg.addEventListener('click', () => {
+      placeRandomImage(true);
+    });
+
+    if (santaImg.complete) {
+      placeRandomImage(false);
+    } else {
+      santaImg.addEventListener('load', () => placeRandomImage(false));
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => placeRandomImage(false), 150);
+    });
+  </script>
 
 </body>
 </html>
