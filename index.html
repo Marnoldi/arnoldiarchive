@@ -103,7 +103,7 @@
     let currentAngle = 0;
 
     function placeRandomImage(isBounce = false) {
-      const img = document.getElementById('santa-fly');
+      const img = document.getElementById('27-fly');
       const linkList = document.getElementById('link-list');
       const linkRect = linkList.getBoundingClientRect();
 
@@ -194,16 +194,16 @@
       }
     }
 
-    const santaImg = document.getElementById('santa-fly');
+    const 27Img = document.getElementById('27-fly');
 
-    santaImg.addEventListener('click', () => {
+    27Img.addEventListener('click', () => {
       placeRandomImage(true);
     });
 
-    if (santaImg.complete) {
+    if (27Img.complete) {
       placeRandomImage(false);
     } else {
-      santaImg.addEventListener('load', () => placeRandomImage(false));
+      27Img.addEventListener('load', () => placeRandomImage(false));
     }
 
     let resizeTimer;
